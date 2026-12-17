@@ -16,6 +16,7 @@
     .events-grid .circle { display: block; margin: 0; min-width: 0; }
     .events-grid .circle-date { margin-bottom: 1rem; }
     .events-trio > .wrap > h2 { margin-bottom: 1rem; }
+    .local-time { display: block; opacity: .8; }
     .stay-loop { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,.12); }
   </style>
 </head>
@@ -112,11 +113,16 @@
           <h2>Youth &amp; kids events</h2>
           <p class="muted">A literary gathering for the young Tamil generation growing up in America.</p>
           <ul class="circle-facts">
-            <li><span>When</span>Announced as they are scheduled</li>
-            <li><span>Where</span>Announced with each event</li>
-            <li><span>Next</span><strong>To be announced</strong></li>
+            <li><span>When</span>Second Saturday of every month · 5:00 PM – 6:30 PM Pacific Time<small class="local-time" data-youth-local hidden></small></li>
+            <li><span>Where</span>Google Meet (online)</li>
+            <li><span>Next</span><strong data-next-youth>Second Saturday of this month</strong></li>
           </ul>
-          <p>A place for young readers to meet Tamil stories and each other, with reading and conversation at their own pace.</p>
+          <p>A place for young readers to meet Tamil stories and each other, with reading and conversation at their own pace. Each month the kids take up <strong>one short English novel, or two short stories</strong>, translated from Tamil and other Indian languages.</p>
+          <ol class="circle-flow">
+            <li><span lang="ta">வாசிப்பு</span><strong>Read ahead</strong>Kids read one short English novel, or two short stories translated from Tamil and other Indian languages.</li>
+            <li><span lang="ta">உரை</span><strong>A speaker for each story</strong>One member introduces each work: its writer, its world and what it stirred in them.</li>
+            <li><span lang="ta">உரையாடல்</span><strong>Open discussion</strong>The circle opens up and everyone joins the conversation.</li>
+          </ol>
           <p class="muted">Parents and families are welcome.</p>
           <div class="stay-loop" id="youth-join">
             <p class="label">Stay in the loop</p>
@@ -241,5 +247,59 @@
   </footer>
   <script src="js/site.js"></script>
   <script src="js/forms.js"></script>
+  <script>
+  /* Youth & kids: next second Saturday, 5:00-6:30 PM Pacific, shown in the visitor's own time zone.
+     (The Literary Circle date is filled in by js/site.js.) */
+  (function () {
+    var next = document.querySelector('[data-next-youth]');
+    var note = document.querySelector('[data-youth-local]');
+    if (!next || !window.Intl || !Intl.DateTimeFormat) return;
+    var TZ = 'America/Los_Angeles', START_H = 17, START_M = 0, LEN_MIN = 90;
+
+    // Offset (ms) of TZ from UTC at instant ts.
+    function tzOffset(ts) {
+      var p = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: 'numeric',
+        day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' })
+        .formatToParts(new Date(ts)).forEach(function (x) { p[x.type] = +x.value; });
+      return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - ts;
+    }
+    // The UTC instant at which the wall clock in TZ reads y-m-d h:min (month is 0-based).
+    function zonedToUtc(y, m, d, h, min) {
+      var guess = Date.UTC(y, m, d, h, min);
+      var t = guess - tzOffset(guess);
+      return guess - tzOffset(t);          // second pass handles DST boundaries
+    }
+    // Start instant of the second Saturday of month m (Pacific calendar date).
+    function secondSat(y, m) {
+      var dow = new Date(Date.UTC(y, m, 1)).getUTCDay();
+      var d = 1 + ((6 - dow + 7) % 7) + 7;
+      return zonedToUtc(y, m, d, START_H, START_M);
+    }
+
+    var now = Date.now(), nowPT = new Date(now);
+    var y = nowPT.getUTCFullYear(), m = nowPT.getUTCMonth();   // month boundary is not critical; a Saturday meeting is never near it
+    var start = secondSat(y, m);
+    if (now > start + LEN_MIN * 60000) start = secondSat(y, m + 1);
+    var end = start + LEN_MIN * 60000;
+
+    var dateFmt = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
+    var s = new Date(start), e = new Date(end);
+    next.textContent = s.toLocaleDateString('en-US', dateFmt) + ', ' +
+      s.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+
+    // Show "your time" only when it differs from Pacific.
+    if (note) {
+      var userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (userTZ && userTZ !== TZ) {
+        var t = { hour: 'numeric', minute: '2-digit' };
+        var day = s.toLocaleDateString('en-US', { weekday: 'short' });
+        note.textContent = ' (' + (day === 'Sat' ? '' : day + ' ') + s.toLocaleTimeString('en-US', t) + ' – ' +
+          e.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) + ' in your time zone)';
+        note.hidden = false;
+      }
+    }
+  })();
+  </script>
 </body>
 </html>
