@@ -10,6 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@500;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Three event cards side by side; stacks to one column on narrow screens. */
+    .events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; align-items: start; }
+    .events-grid .circle { display: block; margin: 0; min-width: 0; }
+    .events-grid .circle-date { margin-bottom: 1rem; }
+    .events-trio > .wrap > h2 { margin-bottom: 1rem; }
+    .stay-loop { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,.12); }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,14 +44,16 @@
   </header>
 
   <main id="main">
-    
+
     <section class="page-head"><div class="wrap">
       <p class="label" lang="ta">நிகழ்வுகள்</p>
       <h1>Events</h1>
     </div></section>
 
-    <section><div class="wrap">
-      <article class="circle">
+    <section class="events-trio" id="regular-events"><div class="wrap">
+      <h2>Regular events</h2>
+      <div class="events-grid">
+      <article class="circle" id="literary-circle">
         <div class="circle-date" aria-hidden="true">
           <span class="cd-label">Every</span>
           <span class="cd-big">2nd</span>
@@ -67,34 +77,95 @@
           <p class="lang-note"><span lang="ta">உரையாடல் தமிழில்</span> · Conversations are held in Tamil.</p>
           <p class="muted">Everyone is welcome: come as a reader, stay as a friend.</p>
           <p><a class="btn btn-ghost" href="https://maps.google.com/?q=Fremont+Main+Library+2400+Stevenson+Blvd+Fremont+CA" target="_blank" rel="noopener">Directions</a></p>
+          <div class="stay-loop" id="literary-circle-join">
+            <p class="label">Stay in the loop</p>
+            <h3>Join the Literary Circle WhatsApp group</h3>
+            <p class="muted">Reading lists, reminders and news about each month's Literary Circle are shared in our WhatsApp group. Leave your details and we'll add you.</p>
+            <form class="join-form" data-sheet="whatsapp" action="https://script.google.com/macros/s/AKfycbwcMG3Bft_n6S9vQtXcl8QvotxxAq6R3eMAFRII5XbuZ6vW37syOrJnGs5MdEggBdgD/exec" method="POST" accept-charset="UTF-8">
+              <input type="hidden" name="form" value="whatsapp">
+              <input type="hidden" name="group" value="literary-circle">
+              <input type="hidden" name="page" value="events.html">
+              <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+              <label for="lc-name">Name <span aria-hidden="true">*</span></label>
+              <input id="lc-name" name="name" type="text" maxlength="100" autocomplete="name" required>
+              <label for="lc-phone">WhatsApp number <span aria-hidden="true">*</span></label>
+              <input id="lc-phone" name="phone" type="tel" maxlength="25" inputmode="tel" autocomplete="tel" required>
+              <label for="lc-email">Email <span aria-hidden="true">*</span></label>
+              <input id="lc-email" name="email" type="email" maxlength="120" autocomplete="email" required>
+              <label for="lc-comments">Comments</label>
+              <textarea id="lc-comments" name="comments" maxlength="1000" rows="3" placeholder="Writers or books you love, or anything you'd like us to know"></textarea>
+              <p class="form-msg" role="status" aria-live="polite"></p>
+              <button class="btn" type="submit" disabled>Add me to the group</button>
+              <p class="muted small">Your number is used only to add you to the group. See our <a href="privacy.html">Privacy Policy</a>.</p>
+            </form>
+          </div>
+        </div>
+      </article>
+      <article class="circle" id="youth-events">
+        <div class="circle-date" aria-hidden="true">
+          <span class="cd-label">Youth</span>
+          <span class="cd-big">&amp;</span>
+          <span class="cd-label">Kids</span>
+        </div>
+        <div>
+          <p class="card-ta" lang="ta">அமெரிக்க இளம் தலைமுறையின் இலக்கியச் சந்திப்பு</p>
+          <h2>Youth &amp; kids events</h2>
+          <p class="muted">A literary gathering for the young Tamil generation growing up in America.</p>
+          <ul class="circle-facts">
+            <li><span>When</span>Announced as they are scheduled</li>
+            <li><span>Where</span>Announced with each event</li>
+            <li><span>Next</span><strong>To be announced</strong></li>
+          </ul>
+          <p>A place for young readers to meet Tamil stories and each other, with reading and conversation at their own pace.</p>
+          <p class="muted">Parents and families are welcome.</p>
+          <div class="stay-loop" id="youth-join">
+            <p class="label">Stay in the loop</p>
+            <h3>Join the Youth &amp; kids WhatsApp group</h3>
+            <p class="muted">Reminders and news about the Youth &amp; kids events are shared in our WhatsApp group. Leave your details and we'll add you.</p>
+            <form class="join-form" data-sheet="whatsapp" action="https://script.google.com/macros/s/AKfycbwcMG3Bft_n6S9vQtXcl8QvotxxAq6R3eMAFRII5XbuZ6vW37syOrJnGs5MdEggBdgD/exec" method="POST" accept-charset="UTF-8">
+              <input type="hidden" name="form" value="whatsapp">
+              <input type="hidden" name="group" value="youth-kids">
+              <input type="hidden" name="page" value="events.html">
+              <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+              <label for="yk-name">Name <span aria-hidden="true">*</span></label>
+              <input id="yk-name" name="name" type="text" maxlength="100" autocomplete="name" required>
+              <label for="yk-phone">WhatsApp number <span aria-hidden="true">*</span></label>
+              <input id="yk-phone" name="phone" type="tel" maxlength="25" inputmode="tel" autocomplete="tel" required>
+              <label for="yk-email">Email <span aria-hidden="true">*</span></label>
+              <input id="yk-email" name="email" type="email" maxlength="120" autocomplete="email" required>
+              <label for="yk-comments">Comments</label>
+              <textarea id="yk-comments" name="comments" maxlength="1000" rows="3" placeholder="Anything you'd like us to know"></textarea>
+              <p class="form-msg" role="status" aria-live="polite"></p>
+              <button class="btn" type="submit" disabled>Add me to the group</button>
+              <p class="muted small">Your number is used only to add you to the group. See our <a href="privacy.html">Privacy Policy</a>.</p>
+            </form>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div></section>
+
+    <section id="special-events"><div class="wrap">
+      <article class="circle">
+        <div class="circle-date" aria-hidden="true">
+          <span class="cd-label">Author</span>
+          <span class="cd-big">Meet</span>
+          <span class="cd-label">Evening</span>
+        </div>
+        <div>
+          <p class="card-ta" lang="ta">எழுத்தாளர் சந்திப்பு</p>
+          <h2>Special events</h2>
+          <p class="muted">Evenings with the writers whose work we read, along with workshops and festivals through the year.</p>
+          <ul class="circle-facts">
+            <li><span>When</span>Announced as they are scheduled</li>
+            <li><span>Where</span>Announced with each event</li>
+            <li><span>Next</span><strong>To be announced</strong></li>
+          </ul>
+          <p>Author evenings bring a writer and readers into one room: a short reading, a conversation about the work, and time to talk with the author afterwards.</p>
+          <p class="muted">Dates are shared first in our WhatsApp group. <a href="#literary-circle-join">Join the Literary Circle WhatsApp group</a> to hear first.</p>
         </div>
       </article>
     </div></section>
-
-    <section id="whatsapp"><div class="wrap two-col">
-      <div>
-        <p class="label">Stay in the loop</p>
-        <h2>Join our WhatsApp group</h2>
-        <p>Reading lists, reminders and news about each month's Literary Circle are shared in our WhatsApp group. Leave your details and we'll add you.</p>
-      </div>
-      <form class="join-form" data-sheet="whatsapp" action="https://script.google.com/macros/s/AKfycbwcMG3Bft_n6S9vQtXcl8QvotxxAq6R3eMAFRII5XbuZ6vW37syOrJnGs5MdEggBdgD/exec" method="POST" accept-charset="UTF-8">
-        <input type="hidden" name="form" value="whatsapp">
-        <input type="hidden" name="page" value="events.html">
-        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-        <label for="w-name">Name <span aria-hidden="true">*</span></label>
-        <input id="w-name" name="name" type="text" maxlength="100" autocomplete="name" required>
-        <label for="w-phone">WhatsApp number <span aria-hidden="true">*</span></label>
-        <input id="w-phone" name="phone" type="tel" maxlength="25" inputmode="tel" autocomplete="tel" required>
-        <label for="w-email">Email <span aria-hidden="true">*</span></label>
-        <input id="w-email" name="email" type="email" maxlength="120" autocomplete="email" required>
-        <label for="w-comments">Comments</label>
-        <textarea id="w-comments" name="comments" maxlength="1000" rows="3" placeholder="Writers or books you love, or anything you'd like us to know"></textarea>
-        <p class="form-msg" role="status" aria-live="polite"></p>
-        <button class="btn" type="submit" disabled>Add me to the group</button>
-        <p class="muted small">Your number is used only to add you to the group. See our <a href="privacy.html">Privacy Policy</a>.</p>
-      </form>
-    </div></section>
-
 
     <section class="past"><div class="wrap past-grid">
       <div>
@@ -109,11 +180,10 @@
         <span class="ac-cap"><span lang="ta">நாங்கள் வாசித்தவை</span><b>Reading Archive</b><small>70 stories · 29 writers · 83 recordings</small></span>
       </a>
     </div></section>
-      <section><div class="wrap">
-      <p class="label">Coming up</p>
-      <h2>Special events</h2>
-      <p class="muted">Author evenings, workshops and festivals will be announced here. <a href="#whatsapp">Join the WhatsApp group</a> to hear first.</p>
-    </div></section>
+
+
+
+
   </main>
 
 <!-- writers-ribbon:start -->
