@@ -14,6 +14,13 @@
     /* Instagram QR for desktop visitors to scan with a phone; hidden on phones, where the link is one tap away. */
     .foot-qr svg { width: 120px; height: 120px; display: block; background: #fff; border-radius: 6px; margin-bottom: .35rem; }
     @media (max-width: 700px) { .foot-qr { display: none; } }
+
+    /* Hero seal: sits to the left of the intro text (Tamil name, title, lede, Join us / Support our work). */
+    .hero-brand { display: flex; align-items: center; gap: 1.5rem; }
+    .hero-copy { flex: 1; min-width: 0; }
+    .hero-logo { flex: none; width: clamp(110px, 13vw, 150px); height: auto; aspect-ratio: 1; border-radius: 50%;
+                 box-shadow: 0 0 0 3px var(--gold), 0 8px 22px rgba(0,0,0,.45); }
+    @media (max-width: 640px) { .hero-brand { flex-direction: column; align-items: flex-start; } .hero-logo { width: 120px; } }
   </style>
 </head>
 <body>
@@ -43,15 +50,18 @@
   <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
-        <div>
-          <p class="tamil-name" lang="ta">வாழும் தமிழ் · கலிபோர்னியா</p>
-          <h1>Living Tamil California</h1>
-          <p class="lede">Bringing Tamil literature and culture to life in the United States, through authors, translations, talks, and reading and writing programs open to everyone.</p>
-          <div class="actions">
-            <a class="btn" href="join.html">Join us</a>
-            <a class="btn btn-ghost" href="donate.html">Support our work</a>
+        <div class="hero-brand">
+          <img class="hero-logo" src="images/logo-seal.jpg" width="160" height="160" alt="Living Tamil California seal: a golden flamingo on a Living Tamil pedestal">
+          <div class="hero-copy">
+            <p class="tamil-name" lang="ta">வாழும் தமிழ் · கலிபோர்னியா</p>
+            <h1>Living Tamil California</h1>
+            <p class="lede">Bringing Tamil literature and culture to life in the United States, through authors, translations, talks, and reading and writing programs open to everyone.</p>
+            <div class="actions">
+              <a class="btn" href="join.html">Join us</a>
+              <a class="btn btn-ghost" href="donate.html">Support our work</a>
+            </div>
+            <p class="status">501(c)(3) status pending · Hayward, California</p>
           </div>
-          <p class="status">501(c)(3) status pending · Hayward, California</p>
         </div>
         <div class="collage" aria-label="Tamil writers">
           <figure class="c1"><img src="images/bharathi-chellamma.jpg" alt="Subramania Bharathi with his wife Chellamma"></figure>
